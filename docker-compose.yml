@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  jupyter:
+    build:
+      context: .         # Carpeta raíz del proyecto
+      dockerfile: Dockerfile  # Ruta a tu Dockerfile
+    container_name: musical-instruments-etl
+    ports:
+      - "8888:8888"  # Jupyter Lab
+    volumes:
+      - .:/home/proyecto/work  # Monta toda tu carpeta raíz del proyecto
+      - jupyter-data:/root/.jupyter  # Persistencia de configuraciones de Jupyter
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+      - PYTHONUNBUFFERED=1
+    networks:
+      - etl-network
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root", "--NotebookApp.token=''", "--NotebookApp.password=''"]
+
+networks:
+  etl-network:
+    driver: bridge
+
+volumes:
+  jupyter-data:
+    driver: local

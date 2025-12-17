@@ -1,0 +1,35 @@
+# Dependencias del Proyecto RA1 - ETL con Pandas y PySpark
+
+# Data Processing
+pandas==2.0.3
+numpy==1.24.3
+openpyxl==3.1.2
+
+# Apache Spark
+pyspark==3.5.0
+
+# Databases
+SQLAlchemy==2.0.19
+
+# Jupyter
+jupyter==1.0.0
+jupyterlab==4.0.7
+ipython==8.15.0
+ipywidgets==8.1.0
+
+# Data Visualization (Opcional pero recomendado)
+matplotlib==3.7.2
+seaborn==0.12.2
+plotly==5.16.1
+
+# Utilities
+python-dotenv==1.0.0
+tqdm==4.66.1
+
+# Testing
+pytest==7.4.0
+pytest-cov==4.1.0
+
+# Code Quality
+flake8==6.0.0
+black==23.9.1
